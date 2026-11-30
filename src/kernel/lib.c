@@ -27,6 +27,7 @@ void    *memset(void    *ptr, int   value, size_t   num) {
 
     return ptr;
 }
+
 void    *memcpy(void    *dest, const void    *src, size_t   num) {
     u8  *dst = (u8 *)dest;
     const u8    *source = (const u8 *)src;

@@ -8,7 +8,7 @@ kernel.elf
 build/*
 
 # Generated ISO
-*.ISO
+*.iso
 
 # Temporary files
 *.tmp

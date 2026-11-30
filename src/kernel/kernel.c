@@ -18,11 +18,8 @@ static void initialize_screens(void) {
 }
 
 void kernel_main(void) {
-
     initialize_screens();
-
     printk("42\n");
-
     while (1) {
         int character = keyboard_getchar();
 
@@ -31,17 +28,15 @@ void kernel_main(void) {
             screen_switch(SCREEN_TERMINAL);
             continue;
         }
-        
         if (character == KEY_SCREEN_2) {
             screen_switch(SCREEN_SYSTEM);
             continue;
         }
-        
         if (character == KEY_SCREEN_3) {
             screen_switch(SCREEN_DEBUG);
             continue;
         }
-
+        
         // Handle Backspace
         if (character == '\b')
             screen_write_char('\b');

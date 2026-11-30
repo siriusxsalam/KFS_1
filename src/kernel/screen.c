@@ -4,25 +4,7 @@
 #define VGA_HEIGHT  25
 #define VGA_MEMORY  0xB8000
 
-// #define VGA_BLACK           0
-// #define VGA_BLUE            1
-// #define VGA_GREEN           2
-// #define VGA_CYAN            3
-// #define VGA_RED             4
-// #define VGA_MAGENTA         5
-// #define VGA_BROWN           6
-// #define VGA_LIGHT_GRAY      7
-// #define VGA_DARK_GRAY       8
-// #define VGA_LIGHT_BLUE      9
-// #define VGA_LIGHT_GREEN     10
-// #define VGA_LIGHT_CYAN      11
-// #define VGA_LIGHT_RED       12
-// #define VGA_LIGHT_MAGENTA   13
-// #define VGA_YELLOW          14
-// #define VGA_WHITE           15
-
-typedef struct  
-{
+typedef struct {
     u16 buffer[80 * 25];
     u16 cursor_x;
     u16 cursor_y;
@@ -33,19 +15,18 @@ typedef struct
 
 static virtual_screen_t screens[SCREEN_COUNT];
 static u8               current_screen = SCREEN_TERMINAL;
-
 static u16              cursor_x = 0;
 static u16              cursor_y = 0;
-
 static u8               foreground = VGA_LIGHT_GRAY;
 static u8               background = VGA_BLACK;
-
 static volatile u16     *video = (volatile u16 *)VGA_MEMORY;
 
-
-
 static inline void  outb(u16   port, u8   value) {
-    __asm__ volatile("outb %0, %1" : : "a"(value), "Nd"(port));
+    __asm__ volatile(
+        "outb %0, %1" 
+        : 
+        : "a"(value), "Nd"(port)
+    );
 }
 
 static void screen_update_cursor(void) {
@@ -53,7 +34,6 @@ static void screen_update_cursor(void) {
 
     outb(0x3D4, 0x0F);
     outb(0x3D5, (u8)(position & 0xFF));
-    
     outb(0x3D4, 0x0E);
     outb(0x3D5, (u8)((position >> 8) & 0xFF));
 }
@@ -137,12 +117,10 @@ static void screen_put_char(char character) {
         video[cursor_y * VGA_WIDTH + cursor_x] = vga_entry(character);
         cursor_x++;
     }
-
     if (cursor_x >= VGA_WIDTH) {
         cursor_x = 0;
         cursor_y++;
     }
-
     if (cursor_y >= VGA_HEIGHT)
         screen_scroll();
 

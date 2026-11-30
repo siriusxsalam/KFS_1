@@ -1,15 +1,14 @@
 
 CC      = i686-elf-gcc
 AS      = nasm
-LD      = i686-elf-gcc
+LD      = i686-elf-ld
 GRUB    = grub-mkrescue
 QEMU    = qemu-system-i386
 
 CFLAGS  = -m32 -ffreestanding -fno-stack-protector -fno-pic \
           -fno-builtin -O2 -Wall -Wextra -Iinclude
 
-LDFLAGS = -T linker.ld -ffreestanding -O2 -nostdlib -nodefaultlibs \
-          -Wl,--build-id=none
+LDFLAGS = -T linker.ld
 
 BUILD   = build
 ISO_DIR = iso
@@ -46,8 +45,7 @@ $(KERNEL): $(BUILD)/boot.o $(BUILD)/kernel.o $(BUILD)/screen.o $(BUILD)/keyboard
 		$(BUILD)/screen.o \
 		$(BUILD)/keyboard.o \
 		$(BUILD)/lib.o \
-		$(BUILD)/printf.o \
-		-lgcc
+		$(BUILD)/printf.o
 
 iso: $(KERNEL)
 	mkdir -p $(ISO_DIR)/boot

@@ -11,7 +11,7 @@ ISO_DIR		= iso
 SRC_DIR		= src
 BUILD			= build
 GRUBCONF	= $(ISO_DIR)/boot/grub/grub.cfg
-NAME			= $(BUILD)/kfs_2.iso
+NAME			= $(BUILD)/kfs_1.iso
 INC_DIR		= $(SRC_DIR)/includes
 KERNEL		= $(BUILD)/kernel.elf
 
@@ -42,9 +42,10 @@ $(BUILD)/%.o: $(SRC_DIR)/%.asm $(INCLUDES)
 
 $(KERNEL): $(OBJS) linker.ld
 	$(LD) $(LDFLAGS) -o $@ $(OBJS)
+	@mkdir -p $(ISO_DIR)/boot
 	cp $(KERNEL) $(ISO_DIR)/boot/kernel.elf
 
-run: iso
+run: $(NAME)
 	$(QEMU) -cdrom $(NAME) -m 128M
 
 clean:
@@ -56,4 +57,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all re fclean iso run clean
+.PHONY: all re fclean run clean

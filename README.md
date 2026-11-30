@@ -41,12 +41,6 @@ The kernel is booted using GRUB through the Multiboot protocol and tested with Q
 
 ## Build
 
-Build the kernel:
-
-```bash
-make
-```
-
 Create the bootable ISO:
 
 ```bash
@@ -63,10 +57,17 @@ Clean generated build files:
 
 ```bash
 make clean
+make fclean
 ```
+
+## Shortcuts
+
+- `Alt + 1`: Switch to Terminal screen
+- `Alt + 2`: Switch to System screen
+- `Alt + 3`: Switch to Debug screen
 
 ## Output
 
 The final bootable ISO is available at:
 
-`dist/kfs_1.iso`
+`build/kfs_1.iso`

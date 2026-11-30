@@ -44,7 +44,6 @@ void kernel_main(void) {
             screen_switch(THIRD_SCREEN);
             continue;
         }
-
         if (character > 0 && character <= 255)
             screen_write_char((char)character);
     }

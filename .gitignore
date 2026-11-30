@@ -9,7 +9,7 @@ build/*
 
 # Generated ISO (keep final bootable image tracked for turn-in)
 *.iso
-!./kfs_1.iso
+!/kfs_1.iso
 
 # Temporary files
 *.tmp

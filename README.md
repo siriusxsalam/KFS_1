@@ -30,7 +30,7 @@ The kernel is booted using GRUB through the Multiboot protocol and tested with Q
 - Screen colors.
 - Keyboard input.
 - Three virtual screens with keyboard shortcuts.
-- Kernel formatted output using `kprintf`.
+- Kernel formatted output using `printk`.
 
 ## Architecture
 
@@ -41,10 +41,10 @@ The kernel is booted using GRUB through the Multiboot protocol and tested with Q
 
 ## Build
 
-Create the bootable ISO:
+Build a bootable ISO:
 
 ```bash
-make iso
+make
 ```
 
 Run the kernel using QEMU:
@@ -62,12 +62,12 @@ make fclean
 
 ## Shortcuts
 
-- `Alt + 1`: Switch to Terminal screen
-- `Alt + 2`: Switch to System screen
-- `Alt + 3`: Switch to Debug screen
+- `Alt + 1`: Main Terminal screen
+- `Alt + 2`: Second Terminal screen
+- `Alt + 3`: Third Terminal screen
 
 ## Output
 
 The final bootable ISO is available at:
 
-`build/kfs_1.iso`
+`kfs_1.iso`

@@ -96,15 +96,17 @@ static void screen_scroll(void) {
 
 static void screen_put_char(char character) {
     if (character == '\b') {
+        if (cursor_x == 0 && cursor_y == 0)
+            return;
         // Move one position backwards
         if (cursor_x > 0)
             cursor_x--;
-        else if (cursor_y > 0) {
+        else {
             cursor_y--;
             cursor_x = VGA_WIDTH - 1;
         }
 
-        //Erase the character at the cursor
+        // Erase the character at the cursor
         video[cursor_y * VGA_WIDTH + cursor_x] = vga_entry(' ');
     }
     else if (character == '\n') {
@@ -113,6 +115,19 @@ static void screen_put_char(char character) {
     }
     else if (character == '\r')
         cursor_x = 0;
+    else if (character == '\t') {
+        uint16_t spaces = 4 - (cursor_x % 4);
+        for (uint16_t i = 0; i < spaces; i++) {
+            video[cursor_y * VGA_WIDTH + cursor_x] = vga_entry(' ');
+            cursor_x++;
+            if (cursor_x >= VGA_WIDTH) {
+                cursor_x = 0;
+                cursor_y++;
+                if (cursor_y >= VGA_HEIGHT)
+                    screen_scroll();
+            }
+        }
+    }
     else {
         video[cursor_y * VGA_WIDTH + cursor_x] = vga_entry(character);
         cursor_x++;

@@ -5,8 +5,8 @@
 
 #define SCREEN_COUNT    3
 #define SCREEN_TERMINAL 0
-#define SCREEN_SYSTEM   1
-#define SCREEN_DEBUG    2
+#define SECOND_SCREEN   1
+#define THIRD_SCREEN    2
 
 enum vga_color
 {

@@ -15,10 +15,10 @@ NAME			= $(BUILD)/kfs_1.iso
 INC_DIR		= $(SRC_DIR)/includes
 KERNEL		= $(BUILD)/kernel.elf
 
-LDFLAGS 	= -T linker.ld
+LDFLAGS 	= -T linker.ld -nostdlib
 ASFLAGS		= -f elf32
 CFLAGS		= -m32 -ffreestanding -fno-stack-protector -fno-pic \
-						-fno-builtin -O2 -Wall -Wextra -I$(INC_DIR)
+						-fno-builtin -nostdlib -nodefaultlibs -Werror -Wall -Wextra -I$(INC_DIR)
 
 INCLUDES	= $(wildcard $(INC_DIR)/*.h)
 SRC_C			= $(wildcard src/kernel/*.c)
@@ -31,6 +31,7 @@ all: $(NAME)
 
 $(NAME): $(KERNEL) $(GRUBCONF)
 	$(GRUB) -o $(NAME) $(GRUBFLAGS) $(ISO_DIR)
+	cp $(NAME) kfs_1.iso
 
 $(BUILD)/%.o: $(SRC_DIR)/%.c $(INCLUDES)
 	@mkdir -p $(dir $@)
